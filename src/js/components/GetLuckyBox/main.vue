@@ -198,7 +198,7 @@ export default {
             const that = this;
             trackJS.mixpanel('GetLuckyChoosePrize_click', { prize_amount: prizeInfo.amount });
             trackJS.gtag('event', 'GetLuckyChoosePrize_click', { prize_amount: prizeInfo.amount });
-            if (prizeInfo.count <= prizeInfo.amount) {
+            if (prizeInfo.count < prizeInfo.amount) {
                 const { haveAwardCandidateSN } = that;
                 const ValidateCandidateSN = [];
 

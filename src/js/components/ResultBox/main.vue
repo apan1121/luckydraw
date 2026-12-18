@@ -46,7 +46,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <template v-for="(resultInfo, resultIndex) in ResultList" :key="resultInfo.sn">
+                                    <template v-for="resultInfo in ResultList" :key="resultInfo.sn">
                                         <template v-if="editCandidateInfo.sn === resultInfo.sn">
                                             <tr>
                                                 <th scope="row">
@@ -142,7 +142,6 @@ export default {
     props: {},
     data(){
         return {
-            ResultList: [],
             luckyOption: {
                 false: '未中獎',
                 true: '中獎',
@@ -164,6 +163,24 @@ export default {
             'prizeList',
             'prizeMapping',
         ]),
+        ResultList(){
+            const sortedByPrize = this.sortType === 'prizeIndex';
+            return this.candidateList
+                .filter(candidate => candidate.del === false)
+                .map((candidate) => {
+                    const prizes = candidate.award.map(id => this.prizeMapping[id]).filter(Boolean);
+                    return {
+                        ...candidate,
+                        award_title: prizes.map(prize => prize.title).join(','),
+                        haveAward: prizes.length > 0,
+                        award_index: prizes.at(-1)?.index ?? 0,
+                    };
+                })
+                .sort((a, b) => (
+                    Number(b.haveAward) - Number(a.haveAward)
+                    || (sortedByPrize ? a.award_index - b.award_index : 0)
+                ));
+        },
     },
     watch: {
         triggerOpenResult(){
@@ -174,20 +191,11 @@ export default {
                 $(that.$refs.box).modal('hide');
             }
         },
-        sortType: {
-            immediate: true,
-            handler(){
-                const that = this;
-                that.formatResultList();
-            },
-        },
     },
     created(){},
     mounted(){
         const that = this;
         $(that.$refs.box).bind('shown.bs.modal', () => {
-            // mixpanel.track('open result');
-            that.formatResultList();
             trackJS.mixpanel('ResultOpen_click');
             trackJS.gtag('event', 'ResultOpen_click');
         });
@@ -209,72 +217,10 @@ export default {
         ...mapMutations({
             setCandidateInfo: 'setCandidateInfo',
         }),
-        formatResultList(){
-            const that = this;
-            clearTimeout(that.formatResultListTimer);
-
-            that.formatResultListTimer = setTimeout(() => {
-                const { sortType, prizeList } = that;
-                const prizeMapping = JSON.parse(JSON.stringify(that.prizeMapping));
-                let ResultList = [];
-                let candidateList = JSON.parse(JSON.stringify(that.candidateList));
-                candidateList = candidateList.filter(item => item.del === false);
-
-                const candidatePadWithZeroLength = `${candidateList.length}`.length;
-                const prizePadWithZeroLength = `${prizeList.length}`.length;
-
-                candidateList.forEach((item, candidateIndex) => {
-                    const candidateInfo = item;
-                    const award = [];
-                    const award_title = [];
-                    let award_index = false;
-                    candidateInfo.award.forEach((prize_sn) => {
-                        if (prizeMapping[prize_sn] && 1) {
-                            award.push(prize_sn);
-                            award_title.push(prizeMapping[prize_sn].title);
-                            award_index = prizeMapping[prize_sn].index;
-                        }
-                    });
-                    candidateInfo.award = award;
-                    candidateInfo.award_title = award_title.join(',');
-                    candidateInfo.haveAward = award.length > 0;
-                    candidateInfo.award_index = award_index;
-
-                    const sort_index = [];
-                    sort_index.push(candidateInfo.haveAward ? 0 : 1);
-                    switch (sortType) {
-                        case 'prizeIndex':
-                            sort_index.push(that.padWithZeros(award_index, prizePadWithZeroLength));
-                            sort_index.push(that.padWithZeros(candidateIndex, candidatePadWithZeroLength));
-                            break;
-                        default:
-                        case 'candidateIndex':
-                            sort_index.push(that.padWithZeros(candidateIndex, candidatePadWithZeroLength));
-                            break;
-                    }
-                    candidateInfo.sort_index = sort_index.join(':');
-
-                    ResultList.push(candidateInfo);
-                });
-
-                ResultList = ResultList.sort((a, b) => {
-                    if (a.sort_index > b.sort_index) {
-                        return 1;
-                    }
-
-                    if (a.sort_index === b.sort_index) {
-                        return 0;
-                    }
-
-                    return -1;
-                });
-                that.ResultList = ResultList;
-            });
-        },
         openEdit(candidateInfo){
             trackJS.mixpanel('ResultEdit_click');
             trackJS.gtag('event', 'ResultEdit_click');
-            this.editCandidateInfo = candidateInfo;
+            this.editCandidateInfo = { ...candidateInfo, haveAward: String(candidateInfo.haveAward) };
         },
         save(){
             const that = this;
@@ -304,7 +250,6 @@ export default {
             };
             that.setCandidateInfo(params);
             that.editCandidateInfo = false;
-            that.formatResultList();
             trackJS.mixpanel('ResultEditSave_click');
             trackJS.gtag('event', 'ResultEditSave_click');
         },
@@ -328,9 +273,6 @@ export default {
             };
             trackJS.mixpanel('ResultDownload_click', metrics);
             trackJS.gtag('event', 'ResultDownload_click', metrics);
-        },
-        padWithZeros(num, totalLength){
-            return String(num).padStart(totalLength, '0');
         },
     },
 };

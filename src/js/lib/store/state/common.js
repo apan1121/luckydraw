@@ -91,11 +91,6 @@ export default {
     focusPrizeSN: null,
 
     /**
-     * 已經得獎的候選人
-     */
-    haveAwardCandidateSN: [],
-
-    /**
      * 抽獎跑循環等待時間
      */
     getLuckyWaitTimeArr: [

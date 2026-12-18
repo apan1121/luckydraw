@@ -98,7 +98,6 @@ export default {
         state.candidateList = candidateList;
 
         state.luckyDrawChooseList = [];
-        this.commit('formatHaveAwardCandidateSN');
         this.commit('saveToLocalStorage');
         localStorage.del('luckyDrawSetting');
     },
@@ -140,7 +139,6 @@ export default {
         state.prizeList = prizeList;
 
         state.luckyDrawChooseList = [];
-        this.commit('formatHaveAwardCandidateSN');
     },
 
     /**
@@ -163,7 +161,6 @@ export default {
 
             state.luckyDrawChooseList = [];
             trackJS.mixpanel('LuckyDrawChooseResetData_trigger');
-            this.commit('formatHaveAwardCandidateSN');
         }
     },
 
@@ -195,7 +192,6 @@ export default {
                 state.candidateList = storage.candidateList;
                 state.candidateList_sort = storage.candidateList_sort;
                 state.prizeList = storage.prizeList;
-                this.commit('formatHaveAwardCandidateSN');
             }
         }
     },
@@ -254,7 +250,6 @@ export default {
         state.focusCandidateSN = null;
         state.focusPrizeSN = null;
 
-        this.commit('formatHaveAwardCandidateSN');
     },
 
     /**
@@ -331,7 +326,6 @@ export default {
         });
         state.candidateList = candidateList;
         state.candidateList_sort = candidateList_sort;
-        this.commit('formatHaveAwardCandidateSN');
     },
 
     /**
@@ -396,36 +390,6 @@ export default {
     },
 
     /**
-     * 更新中獎名單
-     */
-    formatHaveAwardCandidateSN(state){
-        const ValidatePrizeSN = [];
-        const haveAwardCandidateSN = [];
-
-        state.prizeList.forEach((item) => {
-            if (!!item && item.del === false) {
-                ValidatePrizeSN.push(item.prize_sn);
-            }
-        });
-
-        state.candidateList.forEach((candidateInfo) => {
-            if (candidateInfo.del === false && candidateInfo.award) {
-                let award = false;
-                candidateInfo.award.forEach((prize_sn) => {
-                    if (ValidatePrizeSN.includes(prize_sn)) {
-                        award = true;
-                    }
-                });
-                if (award === true) {
-                    haveAwardCandidateSN.push(candidateInfo.sn);
-                }
-            }
-        });
-
-        state.haveAwardCandidateSN = haveAwardCandidateSN;
-    },
-
-    /**
      * 綁定獎項與候選人
      */
     setFocusCandidateBindPrize(state, params){
@@ -445,7 +409,6 @@ export default {
         state.focusPrizeSN = false;
         state.focusCandidateSN = false;
         state.candidateList = candidateList;
-        this.commit('formatHaveAwardCandidateSN');
     },
 
     /**
@@ -536,7 +499,6 @@ export default {
             ...config,
             ...randomConfig,
         };
-        this.commit('formatHaveAwardCandidateSN');
         this.commit('setCandidateListRandomSort');
     },
 

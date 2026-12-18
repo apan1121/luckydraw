@@ -153,7 +153,12 @@ export default {
     /**
      * 已經抽到獎的候選人
      */
-    haveAwardCandidateSN: state => state.haveAwardCandidateSN,
+    haveAwardCandidateSN(state, getters){
+        const activePrizeIds = new Set(getters.prizeList.map(prize => prize.prize_sn));
+        return state.candidateList
+            .filter(candidate => candidate.del === false && candidate.award?.some(id => activePrizeIds.has(id)))
+            .map(candidate => candidate.sn);
+    },
 
     /**
      * 抽獎跑循環等待時間
