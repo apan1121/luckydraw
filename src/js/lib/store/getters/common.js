@@ -23,7 +23,7 @@ export default {
             candidateListMapping[item.sn] = item;
         });
         const candidateList_sort = JSON.parse(JSON.stringify(state.candidateList_sort));
-        const data = candidateList_sort.map(sn => candidateListMapping[sn]);
+        const data = candidateList_sort.map(sn => candidateListMapping[sn]).filter(Boolean);
 
         return data;
     },

@@ -17,6 +17,7 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
 import { string, trackJS } from 'lib/common/util';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 
@@ -60,7 +61,6 @@ export default {
         $(that.$refs.box).modal('show');
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({

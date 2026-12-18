@@ -60,6 +60,8 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
+import { defineAsyncComponent } from 'vue';
 import { detectAnyAdblocker } from 'just-detect-adblock';
 
 import { localStorage, string, trackJS, Tutorial } from 'lib/common/util';
@@ -73,9 +75,9 @@ import { mapActions, mapMutations, mapGetters } from 'vuex';
 
 export default {
     components: {
-        HeaderBar: () => import('components/HeaderBar/main.vue'),
-        LuckyDrawStorageBox: () => import('components/LuckyDrawStorageBox/main.vue'),
-        CandidateBox: () => import('components/CandidateBox/main.vue'),
+        HeaderBar: defineAsyncComponent(() => import('components/HeaderBar/main.vue')),
+        LuckyDrawStorageBox: defineAsyncComponent(() => import('components/LuckyDrawStorageBox/main.vue')),
+        CandidateBox: defineAsyncComponent(() => import('components/CandidateBox/main.vue')),
     },
     filters: {},
     props: {},
@@ -155,7 +157,6 @@ export default {
         that.init();
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({

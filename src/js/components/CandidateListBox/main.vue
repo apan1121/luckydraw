@@ -49,6 +49,7 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
 import { trackJS } from 'lib/common/util';
 import { mapMutations, mapGetters } from 'vuex';
 
@@ -131,7 +132,6 @@ export default {
         }
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapMutations({
             setCandidateListInput: 'setCandidateListInput',

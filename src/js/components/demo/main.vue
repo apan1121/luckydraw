@@ -26,7 +26,6 @@ export default {
     created(){},
     mounted(){},
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({}),

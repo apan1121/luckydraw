@@ -57,14 +57,14 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 import { Tutorial, popup, trackJS } from 'lib/common/util';
 
 const audio = {
-    ding: new Audio('./dist/mp3/ding.mp3'),
+    ding: new Audio(`${import.meta.env.BASE_URL}mp3/ding.mp3`),
     winner: [
-        // new Audio("./dist/mp3/winner1.mp3"),
-        new Audio('./dist/mp3/winner2.mp3'),
+        new Audio(`${import.meta.env.BASE_URL}mp3/winner2.mp3`),
     ],
 };
 
@@ -139,7 +139,6 @@ export default {
         }
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapMutations({
             setFavicon: 'setFavicon',

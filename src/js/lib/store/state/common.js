@@ -1,9 +1,9 @@
 export default {
     adBlocked: false,
     favicon: {
-        default: './dist/img/faviconDefault.ico',
-        run: './dist/img/faviconRun.ico',
-        award: './dist/img/faviconAward.ico',
+        default: `${import.meta.env.BASE_URL}img/faviconDefault.ico`,
+        run: `${import.meta.env.BASE_URL}img/faviconRun.ico`,
+        award: `${import.meta.env.BASE_URL}img/faviconAward.ico`,
     },
 
     /**

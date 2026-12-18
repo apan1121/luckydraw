@@ -1,6 +1,11 @@
+@use 'sass:math';
 
 // Base Value
 $font-size-default: 16px !default;
+
+@function px-to-rem($size) {
+    @return math.div($size, $font-size-default) * 1rem;
+}
 
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "Noto Sans TC", "Noto Serif TC" !default;
 $font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !default;
@@ -22,19 +27,19 @@ $small-font-size: 0.875em !default;
 $sub-sup-font-size: 0.75em !default;
 
 
-$h1-font-size: rem(40px) !default;
-$h2-font-size: rem(32px) !default;
-$h3-font-size: rem(28px) !default;
-$h4-font-size: rem(24px) !default;
-$h5-font-size: rem(20px) !default;
-$h6-font-size: rem(16px) !default;
+$h1-font-size: px-to-rem(40px) !default;
+$h2-font-size: px-to-rem(32px) !default;
+$h3-font-size: px-to-rem(28px) !default;
+$h4-font-size: px-to-rem(24px) !default;
+$h5-font-size: px-to-rem(20px) !default;
+$h6-font-size: px-to-rem(16px) !default;
 
-$body-font-size: rem(14px) !default;
-$footnote-font-size: rem(12px) !default;
+$body-font-size: px-to-rem(14px) !default;
+$footnote-font-size: px-to-rem(12px) !default;
 
 $spacer: 16px;
 
-$pipe-border: $spacer / 2;
+$pipe-border: math.div($spacer, 2);
 
 
 

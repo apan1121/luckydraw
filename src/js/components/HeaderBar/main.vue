@@ -66,6 +66,7 @@
     </div>
 </template>
 <script>
+import { defineAsyncComponent } from 'vue';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 
 // import $ from 'jquery';
@@ -76,13 +77,13 @@ import { mapActions, mapMutations, mapGetters } from 'vuex';
 
 export default {
     components: {
-        SettingBox: () => import('components/SettingBox/main.vue'),
-        CandidateListBox: () => import('components/CandidateListBox/main.vue'),
-        PrizeListBox: () => import('components/PrizeListBox/main.vue'),
-        GetLuckyBox: () => import('components/GetLuckyBox/main.vue'),
-        LuckyBox: () => import('components/LuckyBox/main.vue'),
-        ResultBox: () => import('components/ResultBox/main.vue'),
-        UpgradeDataBox: () => import('components/UpgradeDataBox/main.vue'),
+        SettingBox: defineAsyncComponent(() => import('components/SettingBox/main.vue')),
+        CandidateListBox: defineAsyncComponent(() => import('components/CandidateListBox/main.vue')),
+        PrizeListBox: defineAsyncComponent(() => import('components/PrizeListBox/main.vue')),
+        GetLuckyBox: defineAsyncComponent(() => import('components/GetLuckyBox/main.vue')),
+        LuckyBox: defineAsyncComponent(() => import('components/LuckyBox/main.vue')),
+        ResultBox: defineAsyncComponent(() => import('components/ResultBox/main.vue')),
+        UpgradeDataBox: defineAsyncComponent(() => import('components/UpgradeDataBox/main.vue')),
     },
     filters: {},
     props: {},
@@ -107,7 +108,6 @@ export default {
     created(){},
     mounted(){},
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({

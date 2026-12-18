@@ -15,12 +15,12 @@
     <meta name='description' content='這是一個方便的免費線上抽獎程式，無論您是 FB IG 粉絲團行銷抽獎活動、公司年度春酒尾牙現場抽獎抽獎，或是活動聚會節慶抽獎都能符合您的需求，簡單易上手的輸入介面讓你可以快速來一場刺激又公平的抽獎活動。' />
     <link rel="canonical" href="https://apan1121.github.io/luckydraw/" />
 
-    <link rel="apple-touch-icon" sizes="57x57" href="https://apan1121.github.io/luckydraw/dist/img/luckyDraw57x57.png"/>
-    <link rel="apple-touch-icon" sizes="72x72" href="https://apan1121.github.io/luckydraw/dist/img/luckyDraw72x72.png"/>
-    <link rel="apple-touch-icon" sizes="114x114" href="https://apan1121.github.io/luckydraw/dist/img/luckyDraw114x114.png"/>
-    <link rel="apple-touch-icon" sizes="144x144" href="https://apan1121.github.io/luckydraw/dist/img/luckyDraw144x144.png"/>
+    <link rel="apple-touch-icon" sizes="57x57" href="https://apan1121.github.io/luckydraw/img/luckyDraw57x57.png"/>
+    <link rel="apple-touch-icon" sizes="72x72" href="https://apan1121.github.io/luckydraw/img/luckyDraw72x72.png"/>
+    <link rel="apple-touch-icon" sizes="114x114" href="https://apan1121.github.io/luckydraw/img/luckyDraw114x114.png"/>
+    <link rel="apple-touch-icon" sizes="144x144" href="https://apan1121.github.io/luckydraw/img/luckyDraw144x144.png"/>
 
-    <meta property='og:image' content='https://apan1121.github.io/luckydraw/dist/img/luckyDraw-og.png' />
+    <meta property='og:image' content='https://apan1121.github.io/luckydraw/img/luckyDraw-og.png' />
     <meta property='og:image:width' content='1200' />
     <meta property='og:image:height' content='630' />
     <meta property='og:title' content='Lucky Draw 線上抽獎機' />
@@ -28,10 +28,8 @@
     <meta property='og:type' content='website' />
     <meta property='og:url' content='https://apan1121.github.io/luckydraw/' />
 
-    <link rel="icon" href="./dist/img/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/img/faviconDefault.ico" type="image/x-icon" />
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" integrity="sha384-gfdkjb5BdAXd+lj+gudLWI+BXq4IuLW5IT+brZEZsLFm++aCMlF1V92rMkPaX4PP" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
-    <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -41,38 +39,8 @@
     </script>
 </head>
 <body>
-    <div id="appBox" cz-shortcut-listen="true">
-        <main-page></main-page>
-    </div>
-    <script>
-        var v = new Date().getTime();
-        var body = document.querySelector('body');
-
-        var css_links = [
-            "./dist/css/page/page.css",
-            // "./dist/css/icomoon/style.css",
-        ];
-
-        for (var cssLinkIndex in css_links) {
-            var link = document.createElement('link');
-            link.rel = "stylesheet";
-            link.href = css_links[cssLinkIndex] + '?v=' + v;
-            body.appendChild(link);
-        }
-
-        var js_links = [
-            "./dist/js/chunk/node_modules.bundle.js",
-            "./dist/js/chunk/vendor.bundle.js",
-            "./dist/js/app/index.bundle.js"
-        ];
-
-        for (var jsLinkIndex in js_links) {
-            var script = document.createElement('script');
-            script.src = js_links[jsLinkIndex] + '?v=' + v;
-            body.appendChild(script);
-        }
-    </script>
-
+    <div id="appBox"></div>
+    <script type="module" src="/src/js/app/index.js"></script>
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KETHWEK4C0"></script>

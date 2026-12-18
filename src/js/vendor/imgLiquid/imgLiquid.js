@@ -1,3 +1,5 @@
+import jQuery from 'jquery';
+
 /*!
 imgLiquid v0.9.944 / 03-05-2013
 jQuery plugin to resize images to fit in a container.

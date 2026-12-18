@@ -17,8 +17,8 @@
                         發現你有建立過 {{ luckyDrawChooseList.length }} 個抽獎活動
                     </h6>
                     <div class="lucky-draw-choose-list">
-                        <template v-for="(luckyDrawChoose, luckyDrawChooseIndex) in luckyDrawChooseList">
-                            <div :key="luckyDrawChooseIndex" class="lucky-draw-choose-item mb-3">
+                        <template v-for="(luckyDrawChoose, luckyDrawChooseIndex) in luckyDrawChooseList" :key="luckyDrawChoose.key">
+                            <div class="lucky-draw-choose-item mb-3">
                                 <div class="lucky-draw-choose-text" @click="chooseLuckDraw(luckyDrawChooseIndex)">
                                     {{ luckyDrawChoose.title }}
                                 </div>
@@ -68,6 +68,8 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
+import { defineAsyncComponent } from 'vue';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 
 import { popup, trackJS } from 'lib/common/util';
@@ -79,7 +81,7 @@ import { popup, trackJS } from 'lib/common/util';
 
 export default {
     components: {
-        GoogleSupport: () => import('components/GoogleSupport/main.vue'),
+        GoogleSupport: defineAsyncComponent(() => import('components/GoogleSupport/main.vue')),
     },
     filters: {},
     props: {},
@@ -123,7 +125,6 @@ export default {
         });
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({

@@ -1,3 +1,4 @@
+import $ from 'jquery';
 import 'intersection-observer';
 
 const exposure = {};

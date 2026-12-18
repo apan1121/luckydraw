@@ -78,11 +78,7 @@ export default {
             }
         });
 
-        const candidateList_sort = [];
-        shortlist_sort.forEach((sn) => {
-            const new_sn = candidateMapping[sn];
-            candidateList_sort.push(new_sn);
-        });
+        const candidateList_sort = shortlist_sort.map(sn => candidateMapping[sn]).filter(Boolean);
 
         newPrizeList.forEach((item) => {
             item.amount = prizeCount[item.prize_sn] || 1;
@@ -103,6 +99,7 @@ export default {
 
         state.luckyDrawChooseList = [];
         this.commit('formatHaveAwardCandidateSN');
+        this.commit('saveToLocalStorage');
         localStorage.del('luckyDrawSetting');
     },
 

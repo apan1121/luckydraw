@@ -1,8 +1,7 @@
 module.exports = {
     "root": true,
     "parserOptions": {
-        "parser": "@babel/eslint-parser",
-        "ecmaVersion": 6,
+        "ecmaVersion": 2022,
         "sourceType": "module",
         "ecmaFeatures": {
             "jsx": true
@@ -31,8 +30,12 @@ module.exports = {
     ],
     "settings": {
         "import/resolver": {
-            "webpack": {
-                "config": "webpack.config.js",
+            "alias": {
+                "map": [
+                    ["components", "./src/js/components"],
+                    ["lib", "./src/js/lib"],
+                    ["vendor", "./src/js/vendor"]
+                ],
                 "extensions": [ ".js", ".jsx", ".vue" ]
             },
         }
@@ -178,10 +181,7 @@ module.exports = {
         "vue/html-self-closing": ["off"],
         "vue/max-attributes-per-line": ["warn", {
             "singleline": 3,
-            "multiline": {
-                "max": 3,
-                "allowFirstLine": true
-            }
+            "multiline": 3
         }],
         "vue/component-name-in-template-casing": ["error", "kebab-case", {
             "ignores": []

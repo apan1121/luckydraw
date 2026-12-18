@@ -19,9 +19,12 @@
             "lib/*": [
                 "lib/*",
             ],
+            "components/*": [
+                "components/*",
+            ],
         },
 
-        "module": "commonjs",
+        "module": "esnext",
         "allowJs": true,
         "jsx": "react",
         "declaration": true,
@@ -31,7 +34,7 @@
         "noEmit": true,
         "importHelpers": true,
 
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "rootDir": "./",
         "rootDirs": [],
         "typeRoots": [

@@ -2,7 +2,6 @@
 /* eslint-disable no-prototype-builtins */
 // import { disableBodyScroll, enableBodyScroll, clearAllBodyScrollLocks } from 'body-scroll-lock';
 import $ from 'jquery';
-import linkRegister from './linkRegister';
 
 /* 設定預設值 */
 const defaultConfig = {
@@ -256,27 +255,6 @@ function Tutorial(input_steps, config){
             </div>
         `,
     };
-
-    /**
-     * 載入 css
-     */
-    const loadCss = async function(){
-        return new Promise((resolve, reject) => {
-            /* set popup  */
-            linkRegister.register([
-                {
-                    rel: 'stylesheet',
-                    type: 'text/css',
-                    href: 'dist/css/page/tutorial.css',
-                    onload(){
-                        console.log('css load done');
-                        resolve();
-                    },
-                },
-            ]);
-        });
-    };
-    loadCss();
 
     /**
      * 檢查是否為物件

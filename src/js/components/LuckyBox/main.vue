@@ -54,6 +54,8 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
+import { defineAsyncComponent } from 'vue';
 import { trackJS } from 'lib/common/util';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 
@@ -65,7 +67,7 @@ import { mapActions, mapMutations, mapGetters } from 'vuex';
 
 export default {
     components: {
-        CandidateBox: () => import('components/CandidateBox/main.vue'),
+        CandidateBox: defineAsyncComponent(() => import('components/CandidateBox/main.vue')),
     },
     filters: {},
     props: {},
@@ -121,7 +123,6 @@ export default {
         $(that.$refs.box).modal('show');
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({

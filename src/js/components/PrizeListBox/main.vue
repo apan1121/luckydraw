@@ -17,56 +17,51 @@
                 </div>
                 <div class="modal-body">
                     <draggable
-                        v-model="inputPrizeList"
+                        v-model="sortablePrizes"
+                        item-key="prize_sn"
+                        :force-fallback="true"
                         handle=".handler"
                         @change="sortCallback"
                     >
-                        <transition-group>
-                            <template v-for="prizeInfo in inputPrizeList">
-                                <template v-if="prizeInfo.del === false">
-                                    <div v-if="!!editPrizeInfo && editPrizeInfo.prize_sn === prizeInfo.prize_sn" :key="prizeInfo.prize_sn" class="input-group mb-3">
-                                        <div class="input-group-prepend handler cursor-pointer">
-                                            <span class="input-group-text" id="basic-addon1">
-                                                <i class="fas fa-bars"></i>
-                                            </span>
-                                        </div>
-                                        <input v-model="editPrizeInfo.title" type="text"
-                                            class="form-control" placeholder="編輯獎項名稱"
-                                        >
-                                        <input v-model.number="editPrizeInfo.amount" type="number"
-                                            class="form-control" placeholder="數量"
-                                            min="1"
-                                            step="1"
-                                        >
-                                        <div class="input-group-append">
-                                            <span class="input-group-text btn-success" style="cursor: pointer" @click="saveEditPrizeAct">
-                                                <i class="far fa-save"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div v-else :key="prizeInfo.prize_sn" class="input-group mb-3 prizeListGroup">
-                                        <div class="input-group-prepend handler cursor-pointer">
-                                            <span class="input-group-text" id="basic-addon1">
-                                                <i class="fas fa-bars"></i>
-                                            </span>
-                                        </div>
-                                        <div class="form-control">
-                                            {{ prizeInfo.title }} ({{ prizeInfo.amount }})
-                                        </div>
-                                        <div class="input-group-append">
-                                            <span class="input-group-text" style="cursor: pointer" @click="openEditPrize(prizeInfo)">
-                                                <i class="far fa-edit"></i>
-                                            </span>
-                                        </div>
-                                        <div class="input-group-append">
-                                            <span class="input-group-text" style="cursor: pointer" @click="delPrizeAct(prizeInfo)">
-                                                <i class="fas fa-trash-alt"></i>
-                                            </span>
-                                        </div>
+                        <template #item="{ element: prizeInfo }">
+                            <div class="input-group mb-3" :class="{ prizeListGroup: editPrizeInfo?.prize_sn !== prizeInfo.prize_sn }">
+                                <div class="input-group-prepend handler cursor-pointer">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-bars"></i>
+                                    </span>
+                                </div>
+                                <template v-if="editPrizeInfo?.prize_sn === prizeInfo.prize_sn">
+                                    <input v-model="editPrizeInfo.title" type="text"
+                                        class="form-control" placeholder="編輯獎項名稱"
+                                    >
+                                    <input v-model.number="editPrizeInfo.amount" type="number"
+                                        class="form-control" placeholder="數量"
+                                        min="1"
+                                        step="1"
+                                    >
+                                    <div class="input-group-append">
+                                        <span class="input-group-text btn-success" style="cursor: pointer" @click="saveEditPrizeAct">
+                                            <i class="far fa-save"></i>
+                                        </span>
                                     </div>
                                 </template>
-                            </template>
-                        </transition-group>
+                                <template v-else>
+                                    <div class="form-control">
+                                        {{ prizeInfo.title }} ({{ prizeInfo.amount }})
+                                    </div>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" style="cursor: pointer" @click="openEditPrize(prizeInfo)">
+                                            <i class="far fa-edit"></i>
+                                        </span>
+                                    </div>
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" style="cursor: pointer" @click="delPrizeAct(prizeInfo)">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
                     </draggable>
 
                     <template v-if="prizeList.length > 0">
@@ -106,7 +101,8 @@
     </div>
 </template>
 <script>
-import draggable from 'vuedraggable'
+import $ from 'jquery';
+import draggable from 'vuedraggable';
 
 import { popup, string, trackJS } from 'lib/common/util';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
@@ -133,6 +129,17 @@ export default {
             'triggerOpenPrizeList',
             'prizeList',
         ]),
+        sortablePrizes: {
+            get(){
+                return this.inputPrizeList.filter(prize => prize.del === false);
+            },
+            set(prizes){
+                let index = 0;
+                this.inputPrizeList = this.inputPrizeList.map(prize => (
+                    prize.del === false ? prizes[index++] : prize
+                ));
+            },
+        },
         inputPrizeListCnt(){
             let PrizeCnt = 0;
             let PrizeAmountCnt = 0;
@@ -200,7 +207,6 @@ export default {
         }
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({

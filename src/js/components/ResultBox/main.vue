@@ -24,9 +24,7 @@
                                         <span class="input-group-text">排序方式</span>
                                     </div>
                                     <select v-model="sortType" class="form-control">
-                                        <template v-for="(val, key) in sortTypeOptions">
-                                            <option :key="key" :value="key" v-text="val"></option>
-                                        </template>
+                                        <option v-for="(val, key) in sortTypeOptions" :key="key" :value="key" v-text="val"></option>
                                     </select>
                                 </div>
                             </div>
@@ -48,9 +46,9 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <template v-for="(resultInfo, resultIndex) in ResultList">
+                                    <template v-for="(resultInfo, resultIndex) in ResultList" :key="resultInfo.sn">
                                         <template v-if="editCandidateInfo.sn === resultInfo.sn">
-                                            <tr :key="resultInfo.sn">
+                                            <tr>
                                                 <th scope="row">
                                                     <select v-model="editCandidateInfo.haveAward" class="form-control">
                                                         <option v-for="(luckyName, luckyValue) in luckyOption" :key="luckyValue" :value="luckyValue">
@@ -78,7 +76,7 @@
                                             </tr>
                                         </template>
                                         <template v-else>
-                                            <tr :key="resultInfo.sn">
+                                            <tr>
                                                 <th scope="row">
                                                     {{ luckyOption[resultInfo.haveAward] }}
                                                 </th>
@@ -143,6 +141,8 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
+import { defineAsyncComponent } from 'vue';
 import * as Papa from 'papaparse';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 import { string, trackJS } from 'lib/common/util';
@@ -155,7 +155,7 @@ import { string, trackJS } from 'lib/common/util';
 
 export default {
     components: {
-        GoogleSupport: () => import('components/GoogleSupport/main.vue'),
+        GoogleSupport: defineAsyncComponent(() => import('components/GoogleSupport/main.vue')),
     },
     filters: {},
     props: {},
@@ -233,7 +233,6 @@ export default {
         }
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({
@@ -346,17 +345,14 @@ export default {
             const waitTime = string.randRange(2000, 5000);
             that.downloadTimer = setTimeout(() => {
                 const csv = Papa.unparse(that.ResultList, {
-                    header: [
-                        '姓名', '職位', '獎項',
-                    ],
+                    header: true,
                     columns: [
                         'name',
                         'pos',
                         'award_title',
                     ],
                 });
-                const csvContent = `data:text/csv;charset=utf-8,${csv}`;
-                const encodedUri = encodeURI(csvContent);
+                const encodedUri = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
 
                 const link = document.createElement('a');
                 link.style.display = 'none';
@@ -364,6 +360,7 @@ export default {
                 link.setAttribute('download', `${that.config.webTitle}中獎名單.csv`);
                 document.body.appendChild(link); // Required for FF
                 link.click();
+                link.remove();
 
                 trackJS.mixpanel('ResultDownload_click', { csv });
                 trackJS.gtag('event', 'ResultDownload_click', { csv });

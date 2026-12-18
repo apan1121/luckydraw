@@ -1,3 +1,4 @@
+import $ from 'jquery';
 const deepDiffMapper_func = (function(){
     return {
         VALUE_CREATED: 'created',

@@ -189,7 +189,7 @@
                             <div class="col-12">
                                 <a href="https://www.buymeacoffee.com/apan1121" target="_blank" @click="donateAct">
                                     <div class="donate-image">
-                                        <img width="100%" :src="'./dist/img/buymeacoffee.jpeg'">
+                                        <img width="100%" src="/img/buymeacoffee.jpeg">
                                     </div>
                                 </a>
                             </div>
@@ -225,6 +225,8 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
+import { defineAsyncComponent } from 'vue';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 import { popup, string, trackJS } from 'lib/common/util';
 
@@ -236,7 +238,7 @@ import { popup, string, trackJS } from 'lib/common/util';
 
 export default {
     components: {
-        GoogleSupport: () => import('components/GoogleSupport/main.vue'),
+        GoogleSupport: defineAsyncComponent(() => import('components/GoogleSupport/main.vue')),
     },
     filters: {},
     props: {},
@@ -342,7 +344,7 @@ export default {
     },
     updated(){
     },
-    destroyed(){
+    unmounted(){
         const that = this;
     },
     methods: {

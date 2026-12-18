@@ -18,6 +18,7 @@
     </div>
 </template>
 <script>
+import $ from 'jquery';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
 
 // import $ from 'jquery';
@@ -75,7 +76,6 @@ export default {
         });
     },
     updated(){},
-    destroyed(){},
     methods: {
         ...mapActions({}),
         ...mapMutations({}),

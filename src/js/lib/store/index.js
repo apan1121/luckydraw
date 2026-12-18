@@ -1,15 +1,9 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore as createVuexStore } from 'vuex';
 
 import actionsStorage from './actions/index';
 import stateStorage from './state/index';
 import mutationsStorage from './mutations/index';
 import gettersStorage from './getters/index';
-
-
-Vue.use(Vuex);
-export default {
-}
 
 export const createStore = (params) => {
     let actions = {};
@@ -52,11 +46,5 @@ export const createStore = (params) => {
     //     // console.log({...actions}, {...state}, {...mutations}, {...getters});
     // }
 
-    return new Vuex.Store({
-      actions,
-      state,
-      mutations,
-      getters,
-      struct: true
-    })
+    return createVuexStore({ actions, state, mutations, getters });
 };

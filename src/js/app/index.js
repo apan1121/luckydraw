@@ -1,41 +1,12 @@
-import Vue from 'vue';
-import { mapActions, mapGetters } from 'vuex';
-
+import { createApp, defineAsyncComponent } from 'vue';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap';
+import '../../css/page/page.scss';
+import '../../css/page/tutorial.scss';
 
 import { createStore } from 'lib/store/index';
-import { jsVars } from 'lib/common/util';
-import app from './app';
+import './app';
 
-import 'jquery';
-import 'bootstrap';
+const MainPage = defineAsyncComponent(() => import('components/MainPage/main.vue'));
 
-
-const store = createStore([
-    'common',
-]);
-
-const Page = new Vue({
-    el: '#appBox',
-    components: {
-        MainPage: () => import('components/MainPage/main.vue'),
-    },
-    data(){
-        return {
-            input: 'here',
-        };
-    },
-    computed: {
-        ...mapGetters([
-        ]),
-    },
-    watch: {
-
-    },
-    mounted(){
-    },
-    methods: {
-        init(){
-        },
-    },
-    store,
-});
+createApp(MainPage).use(createStore(['common'])).mount('#appBox');
