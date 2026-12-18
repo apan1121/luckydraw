@@ -81,7 +81,7 @@
                             >
                         </div>
 
-                        <google-support :trigger="triggerOpenSetting"></google-support>
+                        <google-support></google-support>
 
                         <div class="box-setting" rel="boxSize">
                             <div class="form-group">

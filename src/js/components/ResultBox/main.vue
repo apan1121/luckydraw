@@ -97,7 +97,7 @@
                                     </template>
                                 </tbody>
                             </table>
-                            <google-support :trigger="triggerOpenResult"></google-support>
+                            <google-support></google-support>
                         </template>
                         <h4 v-else class="text-center p-3">
                             無任何可下載的內容
@@ -119,25 +119,6 @@
                 </div>
             </div>
         </div>
-
-        <div ref="download" class="modal result-modal" tabindex="-1"
-            role="dialog"
-            data-backdrop="static" data-keyboard="false"
-        >
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content">
-                    <div class="modal-body">
-                        <p class="text-center mb-3" style="font-size: 50px;">
-                            <i class="fa-spin fas fa-sync"></i>
-                        </p>
-                        <h5 class="text-center" style="font-size: 30px;">
-                            資料處理中
-                        </h5>
-                        <google-support v-if="showGooglSupport"></google-support>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </template>
 <script>
@@ -145,7 +126,7 @@ import $ from 'jquery';
 import { defineAsyncComponent } from 'vue';
 import * as Papa from 'papaparse';
 import { mapActions, mapMutations, mapGetters } from 'vuex';
-import { string, trackJS } from 'lib/common/util';
+import { trackJS } from 'lib/common/util';
 
 // import $ from 'jquery';
 // import 'bootstrap';
@@ -167,7 +148,6 @@ export default {
                 true: '中獎',
             },
             editCandidateInfo: false,
-            showGooglSupport: false,
 
             sortType: 'candidateIndex',
             sortTypeOptions: {
@@ -216,15 +196,6 @@ export default {
             trackJS.mixpanel('ResultClose_click');
             trackJS.gtag('event', 'ResultClose_click');
         });
-
-        $(that.$refs.download).bind('shown.bs.modal', () => {
-            that.showGooglSupport = true;
-        });
-
-        $(that.$refs.download).bind('hidden.bs.modal', () => {
-            that.showGooglSupport = false;
-        });
-
 
         if (that.triggerOpenResult) {
             $(that.$refs.box).modal('show');
@@ -338,36 +309,21 @@ export default {
             trackJS.gtag('event', 'ResultEditSave_click', params);
         },
         download(){
-            const that = this;
-            $(that.$refs.box).modal('hide');
-            $(that.$refs.download).modal('show');
-            clearTimeout(that.downloadTimer);
-            const waitTime = string.randRange(2000, 5000);
-            that.downloadTimer = setTimeout(() => {
-                const csv = Papa.unparse(that.ResultList, {
-                    header: true,
-                    columns: [
-                        'name',
-                        'pos',
-                        'award_title',
-                    ],
-                });
-                const encodedUri = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
+            const csv = Papa.unparse(this.ResultList, {
+                header: true,
+                columns: ['name', 'pos', 'award_title'],
+            });
+            const link = document.createElement('a');
+            link.style.display = 'none';
+            link.href = `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
+            link.download = `${this.config.webTitle}中獎名單.csv`;
 
-                const link = document.createElement('a');
-                link.style.display = 'none';
-                link.setAttribute('href', encodedUri);
-                link.setAttribute('download', `${that.config.webTitle}中獎名單.csv`);
-                document.body.appendChild(link); // Required for FF
-                link.click();
-                link.remove();
+            document.body.appendChild(link); // Required for Firefox.
+            link.click();
+            link.remove();
 
-                trackJS.mixpanel('ResultDownload_click', { csv });
-                trackJS.gtag('event', 'ResultDownload_click', { csv });
-
-                $(that.$refs.box).modal('show');
-                $(that.$refs.download).modal('hide');
-            }, waitTime);
+            trackJS.mixpanel('ResultDownload_click', { csv });
+            trackJS.gtag('event', 'ResultDownload_click', { csv });
         },
         padWithZeros(num, totalLength){
             return String(num).padStart(totalLength, '0');
