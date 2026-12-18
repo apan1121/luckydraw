@@ -9,14 +9,14 @@
 | 事件 | 對應行為 | 目前傳入的資料範例 |
 | --- | --- | --- |
 | `LuckyDraw_view` | 開啟首頁 | 此事件呼叫傳入空物件，Mixpanel 包裝器仍附帶識別資訊 |
-| `LuckyDrawStorageActionChoose_click` | 選擇舊活動 | 活動 ID、活動名稱 |
-| `CandidateListSave_click` | 儲存候選名單 | 候選資料陣列，包含姓名、職位和獎項關聯 |
-| `PrizeListSort_trigger` | 拖曳獎項 | 獎項陣列，包括名稱與數量 |
-| `LuckyConfirm_click` | 確認中獎 | 當前候選人與獎項物件 |
-| `ResultDownload_click` | 下載 CSV | 完整 CSV 字串 |
+| `LuckyDrawStorageActionChoose_click` | 選擇舊活動 | 事件名稱 |
+| `CandidateListSave_click` | 儲存候選名單 | 有效候選人數 `candidate_count` |
+| `PrizeListSort_trigger` | 拖曳獎項 | 獎項種類數 `prize_count` |
+| `LuckyConfirm_click` | 確認中獎 | 事件名稱 |
+| `ResultDownload_click` | 下載 CSV | 匯出列數 `row_count` 與中獎人數 `winner_count` |
 | `donate_click` | 開啟贊助連結 | 贊助連結操作事件 |
 
-儲存媒介與資料傳輸要分開看。活動主存檔存在瀏覽器，部分事件仍會把名單或結果內容交給外部分析 SDK。此處描述程式傳入的資料，後台實際接收與保留內容仍有待依服務回應及帳戶設定核對。
+活動主存檔存在瀏覽器。Mixpanel 和 GA4 的應用事件參數在送出前會經過允許清單，只保留統計整數、固定教學類型和抽獎錯誤分類。姓名、職位、活動標題、獎名、名單物件和 CSV 內容已從現行程式的事件參數移除。SDK 自帶的分頁與識別資訊仍由各整合處理，歷史分析資料的實際保留情況則須在後台核對。
 
 維護時曾在正式站看到 `LuckyDraw_view` 等事件送到 Mixpanel，送出的該批請求回傳 HTTP `200` 和 `status: 1`。這證實該次瀏覽器請求完成，未涵蓋 GA4 報表及所有事件的後台收錄情況。 [首頁事件](../src/js/components/MainPage/main.vue) · [追蹤包裝器](../src/js/lib/common/util/trackJS.js) · [Mixpanel 識別與佇列](../src/js/lib/common/util/mixpanel.js) · [CSV 事件](../src/js/components/ResultBox/main.vue)
 

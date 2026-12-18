@@ -122,7 +122,7 @@ export default {
      * 建立一筆預設抽獎活動
      */
     createDefaultLuckyDraw(state, params){
-        trackJS.mixpanel('createDefaultLuckyDraw_trigger', params);
+        trackJS.mixpanel('createDefaultLuckyDraw_trigger');
         const luckyDrawFocusKey = string.getRandomString(20);
 
         const config = JSON.parse(JSON.stringify(state.defaultConfig));
@@ -162,7 +162,7 @@ export default {
             state.prizeList = prizeList;
 
             state.luckyDrawChooseList = [];
-            trackJS.mixpanel('LuckyDrawChooseResetData_trigger', { key, config, candidateList, candidateList_sort, prizeList });
+            trackJS.mixpanel('LuckyDrawChooseResetData_trigger');
             this.commit('formatHaveAwardCandidateSN');
         }
     },
@@ -190,7 +190,7 @@ export default {
             };
 
             if (JSON.stringify(LSData) !== JSON.stringify(NowData)) {
-                trackJS.mixpanel('LuckyDrawLS_sync', { key: luckyDrawFocusKey, ...storage });
+                trackJS.mixpanel('LuckyDrawLS_sync');
                 state.config = storage.config;
                 state.candidateList = storage.candidateList;
                 state.candidateList_sort = storage.candidateList_sort;

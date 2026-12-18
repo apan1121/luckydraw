@@ -1,4 +1,5 @@
 import Fingerprint2 from 'fingerprintjs2';
+import analyticsProperties from './analyticsProperties';
 import string from './string';
 
 const fingerInfo = null;
@@ -26,8 +27,9 @@ const mixpanel_module = {
         }
     },
     track(action, inputData){
+        const properties = analyticsProperties(inputData);
         const actionFunc = function(){
-            const data = { ...mixpanel_module.data, data: inputData };
+            const data = { ...mixpanel_module.data, data: properties };
             // console.log('mixpanel', action, data);
             window.mixpanel.track(action, data);
         };

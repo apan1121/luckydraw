@@ -317,8 +317,8 @@ export default {
 
                 clearTimeout(that.mixpanelTrackerTimer);
                 that.mixpanelTrackerTimer = setTimeout(() => {
-                    trackJS.mixpanel('SettingTry_click', that.config);
-                    trackJS.gtag('event', 'SettingTry_click', that.config);
+                    trackJS.mixpanel('SettingTry_click');
+                    trackJS.gtag('event', 'SettingTry_click');
                 }, 2000);
             },
         },
@@ -380,8 +380,8 @@ export default {
             const params = {
                 config: that.input,
             };
-            trackJS.mixpanel('SettingSave_click', that.config);
-            trackJS.gtag('event', 'SettingSave_click', that.config);
+            trackJS.mixpanel('SettingSave_click');
+            trackJS.gtag('event', 'SettingSave_click');
             $(that.$refs.box).modal('hide');
         },
         getBgImg(){

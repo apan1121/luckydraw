@@ -204,18 +204,9 @@ export default {
         createRandomLuckyDrawAct(){
             const that = this;
             that.createRandomLuckyDraw();
-            trackJS.mixpanel('LuckyDrawRandom_click', {
-                config: JSON.parse(JSON.stringify(that.config)),
-                candidateList: JSON.parse(JSON.stringify(that.candidateList)),
-                candidateList_sort: JSON.parse(JSON.stringify(that.candidateList_sort)),
-                prizeList: JSON.parse(JSON.stringify(that.prizeList)),
-            });
-            trackJS.gtag('event', 'LuckyDrawRandom_click', {
-                config: JSON.parse(JSON.stringify(that.config)),
-                candidateList: JSON.parse(JSON.stringify(that.candidateList)),
-                candidateList_sort: JSON.parse(JSON.stringify(that.candidateList_sort)),
-                prizeList: JSON.parse(JSON.stringify(that.prizeList)),
-            });
+            const metrics = { candidate_count: that.candidateList.length, prize_count: that.prizeList.length };
+            trackJS.mixpanel('LuckyDrawRandom_click', metrics);
+            trackJS.gtag('event', 'LuckyDrawRandom_click', metrics);
         },
         gotoDemoVideo(){
             trackJS.mixpanel('LuckyDrawDemoVideo_click');

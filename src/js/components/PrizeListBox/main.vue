@@ -237,8 +237,8 @@ export default {
                     that.inputPrizeList.push(params);
                     that.addNewFlag = false;
 
-                    trackJS.mixpanel('PrizeListAdd_click', params);
-                    trackJS.gtag('event', 'PrizeListAdd_click', params);
+                    trackJS.mixpanel('PrizeListAdd_click', { prize_amount: params.amount });
+                    trackJS.gtag('event', 'PrizeListAdd_click', { prize_amount: params.amount });
                 } else {
                     popup.warning({
                         html: '已有相同的獎項',
@@ -281,8 +281,8 @@ export default {
                     }
 
                     that.inputPrizeList = inputPrizeList;
-                    trackJS.mixpanel('PrizeListEditSave_click', editPrizeInfo);
-                    trackJS.gtag('event', 'PrizeListEditSave_click', editPrizeInfo);
+                    trackJS.mixpanel('PrizeListEditSave_click', { prize_amount: editPrizeInfo.amount });
+                    trackJS.gtag('event', 'PrizeListEditSave_click', { prize_amount: editPrizeInfo.amount });
                     that.editPrizeInfo = null;
                 } else {
                     popup.warning({
@@ -305,17 +305,16 @@ export default {
                 });
                 if (focus_index !== false) {
                     inputPrizeList[focus_index].del = true;
-                    trackJS.mixpanel('PrizeListEditDel_click', inputPrizeList[focus_index]);
-                    trackJS.gtag('event', 'PrizeListEditDel_click', inputPrizeList[focus_index]);
+                    trackJS.mixpanel('PrizeListEditDel_click');
+                    trackJS.gtag('event', 'PrizeListEditDel_click');
                 }
                 that.inputPrizeList = inputPrizeList;
             });
         },
         sortCallback(){
-            const that = this;
-            const inputPrizeList = JSON.parse(JSON.stringify(that.inputPrizeList));
-            trackJS.mixpanel('PrizeListSort_trigger', inputPrizeList);
-            trackJS.gtag('event', 'PrizeListSort_trigger', inputPrizeList);
+            const metrics = { prize_count: this.sortablePrizes.length };
+            trackJS.mixpanel('PrizeListSort_trigger', metrics);
+            trackJS.gtag('event', 'PrizeListSort_trigger', metrics);
         },
     },
 };

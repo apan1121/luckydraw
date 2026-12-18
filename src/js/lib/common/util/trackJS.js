@@ -1,4 +1,4 @@
-import jsVars from './jsVars';
+import analyticsProperties from './analyticsProperties';
 import mixpanel from './mixpanel';
 import localStorage from './localStorage';
 
@@ -19,18 +19,15 @@ const main = {
         }
     },
     gtag(event, action, data){
-        // console.log('gtag', action, event, data);
-        if (!!window.gtag) {
-            if (!!data) {
-                window.gtag(event, action, data);
-            } else {
-                window.gtag(event, action);
-            }
-        }
+        if (!window.gtag) return;
+
+        const properties = analyticsProperties(data);
+        if (properties) window.gtag(event, action, properties);
+        else window.gtag(event, action);
     },
     mixpanel(action, data){
         if (luckyDrawDebug) {
-            console.log('mixpanel', action, data);
+            console.log('mixpanel', action, analyticsProperties(data));
         } else {
             mixpanel.track(action, data);
         }

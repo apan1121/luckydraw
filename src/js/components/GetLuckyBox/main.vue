@@ -196,8 +196,8 @@ export default {
         },
         getLucky(prizeInfo){
             const that = this;
-            trackJS.mixpanel('GetLuckyChoosePrize_click', prizeInfo);
-            trackJS.gtag('event', 'GetLuckyChoosePrize_click', prizeInfo);
+            trackJS.mixpanel('GetLuckyChoosePrize_click', { prize_amount: prizeInfo.amount });
+            trackJS.gtag('event', 'GetLuckyChoosePrize_click', { prize_amount: prizeInfo.amount });
             if (prizeInfo.count <= prizeInfo.amount) {
                 const { haveAwardCandidateSN } = that;
                 const ValidateCandidateSN = [];
@@ -216,8 +216,9 @@ export default {
 
                     that.runTime = that.config.defaultRunTime;
                     that.orgRunTime = that.config.defaultRunTime;
-                    trackJS.mixpanel('GetLuckyChoosePrizeRun_trigger', prizeInfo);
-                    trackJS.gtag('event', 'GetLuckyChoosePrizeRun_trigger', prizeInfo);
+                    const metrics = { candidate_count: ValidateCandidateSN.length, prize_amount: prizeInfo.amount };
+                    trackJS.mixpanel('GetLuckyChoosePrizeRun_trigger', metrics);
+                    trackJS.gtag('event', 'GetLuckyChoosePrizeRun_trigger', metrics);
                     that.setFocusCandidateSN(null);
                     that.setFocusPrizeSN(prizeInfo.prize_sn);
                     that.luckyAction();

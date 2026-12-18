@@ -143,15 +143,17 @@ export default {
                 candidateListInput: JSON.parse(JSON.stringify(that.candidateListTextarea)),
             };
             that.setCandidateListInput(params);
-            trackJS.mixpanel('CandidateListSave_click', that.candidateList);
-            trackJS.gtag('event', 'CandidateListSave_click', that.candidateList);
+            const metrics = { candidate_count: that.candidateListFormat.length };
+            trackJS.mixpanel('CandidateListSave_click', metrics);
+            trackJS.gtag('event', 'CandidateListSave_click', metrics);
             $(that.$refs.box).modal('hide');
         },
         randomSort(){
             const that = this;
             that.setCandidateListRandomSort();
-            trackJS.mixpanel('CandidateListRandom_click', that.candidateList_sort);
-            trackJS.gtag('event', 'CandidateListRandom_click', that.candidateList_sort);
+            const metrics = { candidate_count: that.candidateList_sort.length };
+            trackJS.mixpanel('CandidateListRandom_click', metrics);
+            trackJS.gtag('event', 'CandidateListRandom_click', metrics);
         },
     },
 };

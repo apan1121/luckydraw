@@ -135,8 +135,8 @@ export default {
         chooseLuckDraw(index){
             const that = this;
             const luckyDrawChoose = that.luckyDrawChooseList[index];
-            trackJS.mixpanel('LuckyDrawStorageActionChoose_click', luckyDrawChoose);
-            trackJS.gtag('event', 'LuckyDrawStorageActionChoose_click', luckyDrawChoose);
+            trackJS.mixpanel('LuckyDrawStorageActionChoose_click');
+            trackJS.gtag('event', 'LuckyDrawStorageActionChoose_click');
             that.chooseLuckDrawFromStorage(luckyDrawChoose.key);
         },
         removeLuckDraw(index){
@@ -146,8 +146,8 @@ export default {
                 html: `你確定要刪除 ${luckyDrawChoose.title} 此筆抽獎嗎？<br><div class="text-danger">刪除後將無法回復</div>`,
             }, () => {
                 that.removeLuckDrawFromStorage(luckyDrawChoose.key);
-                trackJS.mixpanel('LuckyDrawStorageActionRemove_click', luckyDrawChoose);
-                trackJS.gtag('event', 'LuckyDrawStorageActionRemove_click', luckyDrawChoose);
+                trackJS.mixpanel('LuckyDrawStorageActionRemove_click');
+                trackJS.gtag('event', 'LuckyDrawStorageActionRemove_click');
             });
         },
         create(){
@@ -156,8 +156,8 @@ export default {
                 LuckyDrawName: that.LuckyDrawName,
             };
             that.createDefaultLuckyDraw(parmas);
-            trackJS.mixpanel('LuckyDrawStorageActionCreate_click', parmas);
-            trackJS.gtag('event', 'LuckyDrawStorageActionCreate_click', parmas);
+            trackJS.mixpanel('LuckyDrawStorageActionCreate_click');
+            trackJS.gtag('event', 'LuckyDrawStorageActionCreate_click');
         },
     },
 };

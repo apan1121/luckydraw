@@ -272,8 +272,8 @@ export default {
             });
         },
         openEdit(candidateInfo){
-            trackJS.mixpanel('ResultEdit_click', candidateInfo);
-            trackJS.gtag('event', 'ResultEdit_click', candidateInfo);
+            trackJS.mixpanel('ResultEdit_click');
+            trackJS.gtag('event', 'ResultEdit_click');
             this.editCandidateInfo = candidateInfo;
         },
         save(){
@@ -305,8 +305,8 @@ export default {
             that.setCandidateInfo(params);
             that.editCandidateInfo = false;
             that.formatResultList();
-            trackJS.mixpanel('ResultEditSave_click', params);
-            trackJS.gtag('event', 'ResultEditSave_click', params);
+            trackJS.mixpanel('ResultEditSave_click');
+            trackJS.gtag('event', 'ResultEditSave_click');
         },
         download(){
             const csv = Papa.unparse(this.ResultList, {
@@ -322,8 +322,12 @@ export default {
             link.click();
             link.remove();
 
-            trackJS.mixpanel('ResultDownload_click', { csv });
-            trackJS.gtag('event', 'ResultDownload_click', { csv });
+            const metrics = {
+                row_count: this.ResultList.length,
+                winner_count: this.ResultList.filter(row => row.haveAward).length,
+            };
+            trackJS.mixpanel('ResultDownload_click', metrics);
+            trackJS.gtag('event', 'ResultDownload_click', metrics);
         },
         padWithZeros(num, totalLength){
             return String(num).padStart(totalLength, '0');
