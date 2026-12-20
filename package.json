@@ -34,5 +34,8 @@
     "postcss": "^8.5.0",
     "sass": "^1.109.0",
     "vite": "^8.4.4"
+  },
+  "overrides": {
+    "flat-cache": "4.0.1"
   }
 }
