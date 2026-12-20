@@ -1,5 +1,59 @@
 import { localStorage, popup, string, trackJS } from 'lib/common/util';
 
+const updateCandidateRows = (state, rows) => {
+    let candidateList = JSON.parse(JSON.stringify(state.candidateList));
+    let candidateList_sort = JSON.parse(JSON.stringify(state.candidateList_sort));
+    const inputRows = rows.map(row => ({
+        ...row,
+        sn: String(row.sn || '').trim(),
+        name: String(row.name || '').trim(),
+        pos: String(row.pos || '').trim(),
+    })).filter(row => row.name);
+    const matchedRows = new Set();
+    candidateList = candidateList.map((candidate) => {
+        const next = candidate;
+        const row = inputRows.find(item => (item.sn && item.sn === next.sn) || (!item.sn && item.name === next.name));
+        if (row && !matchedRows.has(row)) {
+            row.resolvedSn = next.sn;
+            matchedRows.add(row);
+            next.name = row.name;
+            next.pos = row.pos;
+            next.del = false;
+            if (!candidateList_sort.includes(next.sn)) candidateList_sort.push(next.sn);
+        } else {
+            next.del = true;
+            candidateList_sort = candidateList_sort.filter(sn => sn !== next.sn);
+        }
+        return next;
+    });
+
+    inputRows.forEach((row) => {
+        if (!matchedRows.has(row)) {
+            const sn = row.sn || string.getRandomString(10);
+            row.resolvedSn = sn;
+            candidateList.push({
+                sn,
+                name: row.name,
+                pos: row.pos,
+                award: [],
+                del: false,
+            });
+            candidateList_sort.push(sn);
+        }
+    });
+
+    if (inputRows.some(row => Number.isSafeInteger(Number(row.order)))) {
+        candidateList_sort = inputRows
+            .slice()
+            .sort((a, b) => Number(a.order) - Number(b.order))
+            .map(row => row.resolvedSn)
+            .filter(Boolean);
+    }
+
+    state.candidateList = candidateList;
+    state.candidateList_sort = candidateList_sort;
+};
+
 export default {
     setFavicon(state, key){
         document.querySelector('link[type="image/x-icon"]').setAttribute('href', state.favicon[key]);
@@ -222,6 +276,22 @@ export default {
     },
 
     /**
+     * 匯入整份活動備份
+     */
+    replaceCurrentActivity(state, activity){
+        state.config = {
+            ...state.defaultConfig,
+            ...activity.config,
+            isTutorial: false,
+        };
+        state.candidateList = JSON.parse(JSON.stringify(activity.candidateList));
+        state.candidateList_sort = JSON.parse(JSON.stringify(activity.candidateList_sort));
+        state.prizeList = JSON.parse(JSON.stringify(activity.prizeList));
+        state.focusCandidateSN = null;
+        state.focusPrizeSN = null;
+    },
+
+    /**
      * 設定列表
      */
     setConfig(state, params){
@@ -273,59 +343,22 @@ export default {
      */
     setCandidateListInput(state, params){
         const { candidateListInput } = params;
-        let candidateList = JSON.parse(JSON.stringify(state.candidateList));
-        let candidateList_sort = JSON.parse(JSON.stringify(state.candidateList_sort));
-
-
-        const candidateListInputObj = {};
-        candidateListInput.split('\n').map((data) => {
+        const rows = candidateListInput.split('\n').map((data) => {
             const info = data.split(',').map(text => text.trim());
-
-            const Obj = {
+            return {
                 name: info[0],
                 pos: info[1] || '',
             };
-            return Obj;
-        }).forEach((data) => {
-            if (data.name) {
-                candidateListInputObj[`${data.name}`] = data;
-                return !!data.name;
-            }
-            return true;
         });
+        const rowsByName = new Map();
+        rows.forEach((row) => {
+            if (row.name) rowsByName.set(row.name, row);
+        });
+        updateCandidateRows(state, [...rowsByName.values()]);
+    },
 
-        const matchName = [];
-        candidateList = candidateList.map((data) => {
-            const info = data;
-            info.del = !candidateListInputObj[info.name];
-            if (!info.del) {
-                matchName.push(info.name);
-                info.pos = candidateListInputObj[info.name].pos;
-                if (!candidateList_sort.includes(info.sn)) {
-                    candidateList_sort.push(info.sn);
-                }
-            } else {
-                candidateList_sort = candidateList_sort.filter(sn => sn !== data.sn);
-            }
-            return info;
-        });
-
-        Object.keys(candidateListInputObj).forEach((key) => {
-            const info = candidateListInputObj[key];
-            if (!matchName.includes(info.name)) {
-                const sn = string.getRandomString(10);
-                candidateList.push({
-                    sn,
-                    name: info.name,
-                    pos: info.pos,
-                    award: [],
-                    del: false,
-                });
-                candidateList_sort.push(sn);
-            }
-        });
-        state.candidateList = candidateList;
-        state.candidateList_sort = candidateList_sort;
+    setCandidateListRows(state, rows){
+        updateCandidateRows(state, rows);
     },
 
     /**

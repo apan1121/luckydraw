@@ -3,6 +3,7 @@ export default {
     favicon: state => state.favicon,
 
     config: state => state.config,
+    defaultConfig: state => state.defaultConfig,
 
     /**
      * 舊抽獎活動選單
@@ -95,6 +96,8 @@ export default {
         });
         // return state.prizeList.filter(item => item.del === false);
     },
+
+    prizeListAll: state => state.prizeList,
 
     /**
      * 獎勵與中獎人

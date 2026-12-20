@@ -41,6 +41,8 @@ const defaultConfig = {
 
     buttonLang: {
         next: '<i class="fas fa-angle-right"></i>',
+        nextText: '下一步',
+        finish: '完成',
         skip: '跳過',
         iKnow: '我知道了',
     },
@@ -192,6 +194,9 @@ function Tutorial(input_steps, config){
         tutorialIntro: 'tutorial-intro',
         tutorialIntroWrapper: 'tutorial-intro-wrapper',
         tutorialIntroBox: 'tutorial-intro-box',
+        tutorialIntroStep: 'tutorial-intro-step',
+        tutorialIntroProgress: 'tutorial-intro-progress',
+        tutorialIntroProgressBar: 'tutorial-intro-progress-bar',
         tutorialIntroBoxTitle: 'tutorial-intro-box-title',
         tutorialIntroBoxContent: 'tutorial-intro-box-content',
         tutorialIntroBoxTools: 'tutorial-intro-box-tools',
@@ -223,14 +228,21 @@ function Tutorial(input_steps, config){
                     <div class="{tutorialIntroArrow}">
                     </div>
                     <div class='{tutorialIntroBox}'>
+                        <div class='tutorial-intro-box-topline'>
+                            <span class='tutorial-intro-box-kicker'>LUCKYDRAW <span>GUIDE</span></span>
+                            <span class='{tutorialIntroStep}'></span>
+                        </div>
+                        <div class='{tutorialIntroProgress}' role='progressbar' aria-label='導覽進度' aria-valuemin='1' aria-valuemax='1' aria-valuenow='1'>
+                            <span class='{tutorialIntroProgressBar}'></span>
+                        </div>
                         <div class='{tutorialIntroBoxTitle}'></div>
                         <div class='{tutorialIntroBoxContent}'></div>
                         <div class='{tutorialIntroBoxTools}'>
                         </div>
                     </div>
-                    <div class="{tutorialIntroExit}">
+                    <button type="button" class="{tutorialIntroExit}" aria-label="結束導覽">
                         <i class="fas fa-times"></i>
-                    </div>
+                    </button>
                 </div>
             </div>
         `,
@@ -245,14 +257,16 @@ function Tutorial(input_steps, config){
             </div>
         `,
         tutorial_intro_prev: `
-            <div class='{tutorialIntroBoxToolsPrev}'>
+            <button type='button' class='{tutorialIntroBoxToolsPrev}' aria-label='上一步'>
                 <i class="fas fa-angle-left"></i>
-            </div>
+                <span>上一步</span>
+            </button>
         `,
         tutorial_intro_next: `
-            <div class='{tutorialIntroBoxToolsNext}'>
+            <button type='button' class='{tutorialIntroBoxToolsNext}' aria-label='下一步'>
+                <span>{NextText}</span>
                 <i class="fas fa-angle-right"></i>
-            </div>
+            </button>
         `,
     };
 
@@ -673,6 +687,9 @@ function Tutorial(input_steps, config){
             node = createNodeByTemplate('tutorial_intro_box', {
                 tutorialIntro: className.tutorialIntro,
                 tutorialIntroBox: className.tutorialIntroBox,
+                tutorialIntroStep: className.tutorialIntroStep,
+                tutorialIntroProgress: className.tutorialIntroProgress,
+                tutorialIntroProgressBar: className.tutorialIntroProgressBar,
                 tutorialIntroWrapper: className.tutorialIntroWrapper,
                 tutorialIntroArrow: className.tutorialIntroArrow,
                 tutorialIntroExit: className.tutorialIntroExit,
@@ -942,22 +959,16 @@ function Tutorial(input_steps, config){
             TmpIntroNode.querySelector(`.${className.tutorialIntroBoxTitle}`).innerHTML = showInfo.title;
             TmpIntroNode.querySelector(`.${className.tutorialIntroBoxContent}`).innerHTML = showInfo.intro;
 
+            const currentStep = TmpIntroInfo.index + 1;
+            const totalSteps = stepsStorage.length;
+            const progress = TmpIntroNode.querySelector(`.${className.tutorialIntroProgress}`);
+            progress.setAttribute('aria-valuemax', totalSteps);
+            progress.setAttribute('aria-valuenow', currentStep);
+            TmpIntroNode.querySelector(`.${className.tutorialIntroStep}`).textContent = `${String(currentStep).padStart(2, '0')} / ${String(totalSteps).padStart(2, '0')}`;
+            TmpIntroNode.querySelector(`.${className.tutorialIntroProgressBar}`).style.width = `${(currentStep / totalSteps) * 100}%`;
+
             const TmpIntroTools = TmpIntroNode.querySelector(`.${className.tutorialIntroBoxTools}`);
             TmpIntroTools.innerHTML = '';
-
-
-            /**
-             * 設置顯示導覽頁碼
-             */
-            if (stepsStorage.length > 1) {
-                const ToolPager = createNodeByTemplate('tutorial_intro_pager', {
-                    tutorialIntroBoxToolsPager: className.tutorialIntroBoxToolsPager,
-                    tutorialIntroBoxToolsPagerTotal: className.tutorialIntroBoxToolsPagerTotal,
-                    CurrentNumber: TmpIntroInfo.index + 1,
-                    TotalNumber: stepsStorage.length,
-                });
-                TmpIntroTools.append(ToolPager);
-            }
 
 
             /**
@@ -970,6 +981,7 @@ function Tutorial(input_steps, config){
             TmpIntroTools.append(ToolPrev);
             if (LastIndex - 1 < 0) {
                 ToolPrev.classList.add('disabled');
+                ToolPrev.disabled = true;
             }
 
             /**
@@ -977,16 +989,22 @@ function Tutorial(input_steps, config){
              */
             const ToolNext = createNodeByTemplate('tutorial_intro_next', {
                 tutorialIntroBoxToolsNext: className.tutorialIntroBoxToolsNext,
+                NextText: LastIndex + 1 >= stepsStorage.length
+                    ? configStorage.buttonLang.finish
+                    : configStorage.buttonLang.nextText,
             });
+            if (LastIndex + 1 >= stepsStorage.length) {
+                ToolNext.setAttribute('aria-label', configStorage.buttonLang.finish);
+            }
             ToolNext.addEventListener('click', NextClickFunc, false);
             TmpIntroTools.append(ToolNext);
-            if (LastIndex + 1 >= stepsStorage.length) {
-                ToolNext.classList.add('disabled');
-            } else {
+            if (LastIndex + 1 < stepsStorage.length) {
                 if (typeof TmpIntroInfo.waitToNextAction === 'function') {
                     ToolNext.classList.add('disabled');
+                    ToolNext.disabled = true;
                     const waitToNextAction = () => {
                         ToolNext.classList.remove('disabled');
+                        ToolNext.disabled = false;
                         NextClickFunc();
                     };
                     TmpIntroInfo.waitToNextAction(TmpIntroInfo.element, waitToNextAction);

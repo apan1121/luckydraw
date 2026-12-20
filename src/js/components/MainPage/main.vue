@@ -255,12 +255,6 @@ export default {
                         target: '.candidate-box[data-index="5"] .candidate-wrapper .candidate-pos',
                         title: '豐富他的資料',
                         intro: '雖然是非必要，但加上職稱感覺會更豐富',
-                        beforeAction(Element, TutorialNode, $next){
-                            that.triggerModal({ key: 'Setting', close: true });
-                            setTimeout(() => {
-                                $next();
-                            }, 10);
-                        },
                     },
                     {
                         target: '.nav-link[rel="setting"]',
@@ -281,52 +275,51 @@ export default {
                     },
                     {
                         target: '#SettingBox .box-setting[rel="boxSize"]',
-                        scrollTarget: '#SettingBox',
+                        scrollTarget: '#SettingBox .modal-body',
                         title: '候選區塊不滿意',
                         intro: '您可以在這邊設定區塊的寬高與間距',
                         beforeAction(Element, TutorialNode, $next){
                             that.triggerModal({ key: 'Setting' });
                             setTimeout(() => {
-                                document.querySelector('#SettingBox').scroll({ top: 0 });
+                                document.querySelector('#SettingBox .modal-body')?.scroll({ top: 0 });
                                 $next();
                             }, 100);
                         },
                     },
                     {
                         target: '#SettingBox .box-setting[rel="fontSize"]',
-                        scrollTarget: '#SettingBox',
+                        scrollTarget: '#SettingBox .modal-body',
                         title: '字太小嗎？',
                         intro: '人名與職稱都是文字大小都可以改',
                         beforeAction(Element, TutorialNode, $next){
                             // that.triggerModal({ key: 'Setting' });
                             setTimeout(() => {
-                                document.querySelector('#SettingBox').scroll({ top: 0 });
+                                document.querySelector('#SettingBox .modal-body')?.scroll({ top: 0 });
                                 $next();
                             }, 100);
                         },
                     },
                     {
-                        target: '#SettingBox .box-setting[rel="boxColor"]',
-                        scrollTarget: '#SettingBox',
+                        target: '#SettingBox .color-studio',
+                        scrollTarget: '#SettingBox .modal-body',
                         title: '顏色太醜',
                         intro: '區塊總共有三種狀態，每種狀態都有自己的顏色，當然您可以自由設定',
                         beforeAction(Element, TutorialNode, $next){
                             // that.triggerModal({ key: 'Setting' });
                             setTimeout(() => {
-                                document.querySelector('#SettingBox').scroll({ top: 0 });
+                                document.querySelector('#SettingBox .modal-body')?.scroll({ top: 0 });
                                 $next();
                             }, 100);
                         },
                     },
                     {
                         target: '#SettingBox .clearAllBtn',
-                        scrollTarget: '#SettingBox',
                         title: '玩夠了？',
                         intro: '如果你玩夠了我們呈現的範例抽獎，可以點擊這裡清楚所有資料重新開始',
                         beforeAction(Element, TutorialNode, $next){
                             that.triggerModal({ key: 'Setting' });
                             setTimeout(() => {
-                                document.querySelector('#SettingBox').scroll({ top: 0 });
+                                document.querySelector('#SettingBox .modal-body')?.scroll({ top: 0 });
                                 $next();
                             }, 100);
                         },
@@ -335,7 +328,7 @@ export default {
                         title: '開放想法',
                         intro: '當然你也可以不用抽人，不侷限讓抽獎更多變化，一場有趣的抽獎活動就由你來建立。',
                         beforeAction(Element, TutorialNode, $next){
-                            that.triggerModal({ key: 'Setting', close: false });
+                            that.triggerModal({ key: 'Setting' });
                             setTimeout(() => {
                                 $next();
                             }, 100);

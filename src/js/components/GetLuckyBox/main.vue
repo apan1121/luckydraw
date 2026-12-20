@@ -278,4 +278,11 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+#GetLuckyBox {
+    .modal-dialog { max-height: calc(100vh - 24px); margin-top: 12px; margin-bottom: 12px; }
+    .modal-content { display: flex; flex-direction: column; max-height: calc(100vh - 24px); border-radius: 3px; }
+    .modal-header { flex: 0 0 auto; }
+    .modal-body { min-height: 0; overflow-y: auto; }
+    .btn { border-radius: 2px; }
+}
 </style>

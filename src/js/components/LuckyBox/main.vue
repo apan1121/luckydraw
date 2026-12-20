@@ -149,4 +149,11 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+#LuckyBox {
+    .modal-footer { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-footer > div { flex: 0 1 auto; width: auto; padding: 0; }
+    .modal-footer > div:last-child { display: flex; gap: 8px; }
+    .modal-footer .btn { white-space: nowrap; border-radius: 2px; }
+    @media (max-width: 359px) { .modal-footer { flex-wrap: wrap; } .modal-footer > div:last-child { margin-left: auto; } }
+}
 </style>

@@ -21,6 +21,20 @@ const util = {
     Tutorial: tutorial_module,
 };
 
+export const downloadFile = (content, fileName, mimeType = 'application/octet-stream') => {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+util.downloadFile = downloadFile;
+
 export const string = string_module;
 export const history_route = history_route_module;
 export const mixpanel = mixpanel_module;

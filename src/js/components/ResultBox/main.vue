@@ -30,6 +30,7 @@
                             </div>
                         </div>
                         <template v-if="ResultList.length > 0">
+                            <div class="result-table-wrap">
                             <table class="table">
                                 <thead>
                                     <tr>
@@ -97,6 +98,7 @@
                                     </template>
                                 </tbody>
                             </table>
+                            </div>
                             <google-support></google-support>
                         </template>
                         <h4 v-else class="text-center p-3">
@@ -278,4 +280,13 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+#ResultBox {
+    .modal-dialog { width: min(960px, calc(100vw - 16px)); max-width: none; max-height: calc(100vh - 16px); margin: 8px auto; }
+    .modal-content { display: flex; flex-direction: column; max-height: calc(100vh - 16px); border-radius: 3px; }
+    .modal-header, .modal-footer { flex: 0 0 auto; }
+    .modal-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+    .result-table-wrap { max-width: 100%; overflow-x: auto; }
+    .modal-footer { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .btn { white-space: nowrap; border-radius: 2px; }
+}
 </style>
